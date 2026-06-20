@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Products - NextGen{% endblock %}
+
+{% block content %}
+
+<div
+    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+    {% if category %}
+    <h2 class="section-title" style="margin-bottom:0; text-align:left;">{{ category.name }}</h2>
+    {% elif search_query %}
+    <h2 class="section-title" style="margin-bottom:0; text-align:left;">Results for "{{ search_query }}"</h2>
+    {% else %}
+    <h2 class="section-title" style="margin-bottom:0; text-align:left;">All Products</h2>
+    {% endif %}
+
+    <!-- Search Form -->
+    <form action="{{ url_for('search') }}" method="get" style="display: flex; gap: 10px;">
+        <input type="text" name="q" placeholder="Search products..." class="form-control" style="width: 250px;">
+        <button type="submit" class="nav-cta" style="border:none; cursor:pointer;"><i
+                class="fa-solid fa-search"></i></button>
+    </form>
+</div>
+
+{% if products %}
+<div class="grid-container">
+    {% for product in products %}
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <!-- Truncate description -->
+        <p>{{ product.description[:60] }}...</p>
+        <span class="price">EGP {{ product.price }}</span>
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <a href="{{ url_for('product_details', product_id=product.product_id) }}" class="btn-card"
+                style="flex:1; background: transparent; border: 1px solid var(--primary);">View</a>
+            <a href="{{ url_for('add_to_cart', product_id=product.product_id) }}" class="btn-card" style="flex:1;"><i
+                    class="fa-solid fa-cart-plus"></i> Add</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p style="text-align:center; color: var(--text-muted);">No products found.</p>
+{% endif %}
+
+{% endblock %}

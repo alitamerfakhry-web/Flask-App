@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Categories - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+
+  <div class="admin-header">
+    <div>
+      <h1>Categories</h1>
+      <p style="color: var(--text-muted);">Organize your products.</p>
+    </div>
+    <div>
+      <a href="{{ url_for('admin_dashboard') }}" class="btn-hero"
+        style="background: transparent; border: 1px solid var(--text-muted); padding: 10px 20px; font-size: 0.9rem;">Back</a>
+      <a href="{{ url_for('add_category') }}" class="nav-cta" style="margin-left: 10px; text-decoration: none;">+ Add
+        Category</a>
+    </div>
+  </div>
+
+  <div class="grid-container">
+    {% for cat in categories %}
+    <div class="card" style="text-align: center; position: relative;">
+      <div
+        style="height: 150px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.2); border-radius: 12px; margin-bottom: 20px; overflow: hidden;">
+        {% if cat.category_image %}
+        <img src="{{ url_for('static', filename='images/' + cat.category_image) }}" alt="{{ cat.category_name }}"
+          style="width: 100%; height: 100%; object-fit: cover; margin-bottom: 0;">
+        {% else %}
+        <i class="fa-solid fa-layer-group fa-3x" style="color: var(--primary);"></i>
+        {% endif %}
+      </div>
+
+      <h3>{{ cat.category_name }}</h3>
+
+      <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+        <a href="{{ url_for('update_category', category_id=cat.category_id) }}" class="btn-action btn-update"
+          style="cursor:pointer; border:1px solid var(--primary); background: transparent; padding: 8px 15px; display: inline-block; text-decoration: none;">Edit</a>
+        <a href="{{ url_for('delete_category_confirm', category_id=cat.category_id) }}" class="btn-action btn-delete"
+          style="cursor:pointer; padding: 8px 15px; display: inline-block; text-decoration: none;">Delete</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% endblock %}

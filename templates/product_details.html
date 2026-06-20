@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - NextGen{% endblock %}
+
+{% block content %}
+
+<div
+    style="display: flex; flex-wrap: wrap; gap: 50px; background: var(--card-bg); padding: 40px; border-radius: var(--radius); border: var(--glass-border);">
+
+    <div style="flex: 1; min-width: 300px;">
+        <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}"
+            style="width: 100%; border-radius: var(--radius); box-shadow: var(--shadow);">
+    </div>
+
+    <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+        <h1 style="font-size: 3rem; margin-bottom: 20px;">{{ product.name }}</h1>
+        <span class="price" style="font-size: 2.5rem; margin-bottom: 30px;">EGP {{ product.price }}</span>
+
+        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; line-height: 1.8;">
+            {{ product.description }}
+        </p>
+
+        <div style="display: flex; gap: 20px;">
+            <a href="{{ url_for('add_to_cart', product_id=product.product_id) }}" class="btn-hero"
+                style="background: var(--primary); color: white; border: none; flex: 1; text-align: center;">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </a>
+            <a href="{{ url_for('product_category') }}" class="btn-hero"
+                style="background: transparent; border: 1px solid white; color: white; flex: 0.5; text-align: center;">
+                Back
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

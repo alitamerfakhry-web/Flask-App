@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Store{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Optional: Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-area" style="display: flex; align-items: center;">
+            <!-- Using text for logo if image fails, or keep image -->
+            <a href="{{ url_for('index') }}" style="text-decoration:none;">
+                <h2
+                    style="color:white; font-weight:800; letter-spacing: -1px; display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-bolt" style="color:var(--primary);"></i> NEXT<span
+                        style="color:var(--accent)">GEN</span>
+                </h2>
+            </a>
+
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}"
+                style="margin-left: 30px; color: var(--accent); font-weight: 700; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--accent); padding: 5px 15px; border-radius: 20px; transition: 0.3s;"
+                onmouseover="this.style.background='var(--accent)'; this.style.color='white';"
+                onmouseout="this.style.background='transparent'; this.style.color='var(--accent)';">
+                Dashboard
+            </a>
+            {% endif %}
+        </div>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('product_category') }}">Categories</a>
+            <a href="{{ url_for('view_cart') }}">
+                Cart
+                {% if cart_count and cart_count > 0 %}
+                <span class="cart-badge">{{ cart_count }}</span>
+                {% endif %}
+            </a>
+
+            {% if session.get('username') %}
+            <a href="#" style="color: var(--text-main);"><i class="fa-regular fa-user"></i> {{ session['username']
+                }}</a>
+            <a href="{{ url_for('logout') }}" class="nav-cta" style="margin-left: 10px;">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('signup') }}" class="nav-cta">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- Optional Hero Block -->
+    {% block cover %}{% endblock %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 NextGen Store. Designed for the Future.</p>
+    </footer>
+
+</body>
+
+</html>

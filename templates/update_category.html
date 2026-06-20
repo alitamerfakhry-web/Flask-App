@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Update Category - Admin{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 600px; margin: 40px auto;">
+    <h1
+        style="margin-bottom: 30px; background: linear-gradient(to right, #fff, #a29bfe); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Update Category</h1>
+
+    <form action="{{ url_for('update_category', category_id=category.category_id) }}" method="POST"
+        enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label>Category Name</label>
+            <input type="text" name="category_name" value="{{ category.category_name }}" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Image</label>
+            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 10px;">
+                {% if category.category_image %}
+                <img src="{{ url_for('static', filename='images/' + category.category_image) }}"
+                    style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+                {% endif %}
+                <div style="flex: 1;">
+                    <span
+                        style="font-size: 0.9rem; color: var(--text-muted); display: block; margin-bottom: 5px;">Change
+                        Image (Optional):</span>
+                    <input type="file" name="category_image" class="form-control" accept="image/*">
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; margin-top: 30px;">
+            <a href="{{ url_for('admin_categories') }}" class="btn-hero"
+                style="flex: 1; background: transparent; border: 1px solid var(--text-muted); text-align: center;">Cancel</a>
+            <button type="submit" class="btn-submit" style="flex: 2;">Update Category</button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

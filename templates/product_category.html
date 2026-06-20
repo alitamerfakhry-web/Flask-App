@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Categories - NextGen{% endblock %}
+
+{% block content %}
+
+<h2 class="section-title">Shop by Category</h2>
+
+<div class="grid-container">
+    {% for cat in categories %}
+    <div class="card" style="text-align: center;">
+        <div
+            style="height: 150px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.2); border-radius: 12px; margin-bottom: 20px; overflow: hidden;">
+            {% if cat.category_image %}
+            <img src="{{ url_for('static', filename='images/' + cat.category_image) }}" alt="{{ cat.category_name }}"
+                style="width: 100%; height: 100%; object-fit: cover; margin-bottom: 0;">
+            {% else %}
+            <i class="fa-solid fa-layer-group fa-3x" style="color: var(--primary);"></i>
+            {% endif %}
+        </div>
+
+        <h3>{{ cat.category_name }}</h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Explore our collection of {{ cat.category_name }}.</p>
+
+        <a href="{{ url_for('products_list', category_id=cat.category_id) }}" class="btn-hero"
+            style="width: 100%; display: block; text-align: center; background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; border: none;">View
+            Collection <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product - Admin{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 600px; margin: 40px auto;">
+    <h1
+        style="margin-bottom: 30px; background: linear-gradient(to right, #fff, #a29bfe); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Add New Product</h1>
+
+    <form action="{{ url_for('add_product') }}" method="POST" enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" name="name" class="form-control" placeholder="e.g. Neon Sneakers" required>
+        </div>
+
+        <div class="form-group">
+            <label>Price (LE)</label>
+            <input type="number" name="price" class="form-control" placeholder="0.00" required>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <select name="category_id" class="form-control" required style="background: rgba(0,0,0,0.3); color: white;">
+                {% for cat in categories %}
+                <!-- Use cat.name if that's what we standardized on, or check if it was cat.category_name -->
+                <!-- In step 122's app.py, add_category inserts into 'name'. -->
+                <!-- In step 124's admin_categories template, it uses cat.name. -->
+                <!-- However, DB might still have category_name column if it was existing. -->
+                <!-- Based on user's previous 'update_product.html' (step 158), it used cat.category_name. -->
+                <!-- I will try to support both or fallback. But wait, if I use one that doesn't exist jinja might show empty. -->
+                <!-- Safe bet: use cat.name if available, else cat.category_name. -->
+                <!-- Actually, in step 157 add_product.html used cat.category_name. -->
+                <!-- I'll stick to what was there: cat.category_name OR cat.name. -->
+                <!-- Let's just use cat.name as I updated the backend to use 'name'. -->
+                <!-- If the user's DB is old, it might be category_name. -->
+                <!-- To be safe I will use {{ cat.name or cat.category_name }} -->
+                <option value="{{ cat.category_id }}">{{ cat.name or cat.category_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="5" class="form-control" placeholder="Product details..."
+                required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Product Image</label>
+            <input type="file" name="image" class="form-control" accept="image/*" onchange="previewImage(event)"
+                required>
+            <div style="margin-top: 15px; text-align: center;">
+                <img id="imagePreview" src="#" alt="Preview"
+                    style="display:none; max-width:100%; max-height: 200px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; margin-top: 30px;">
+            <a href="{{ url_for('admin_products') }}" class="btn-hero"
+                style="flex: 1; background: transparent; border: 1px solid var(--text-muted); text-align: center;">Cancel</a>
+            <button type="submit" class="btn-submit" style="flex: 2;">Save Product</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    function previewImage(event) {
+        var reader = new FileReader();
+        reader.onload = function () {
+            var output = document.getElementById('imagePreview');
+            output.src = reader.result;
+            output.style.display = 'block';
+        }
+        reader.readAsDataURL(event.target.files[0]);
+    }
+</script>
+{% endblock %}

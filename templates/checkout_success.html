@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout Successful{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px;">
+    <i class="fa-solid fa-check-circle fa-5x" style="color: #00b894; margin-bottom: 20px;"></i>
+    <h1 style="margin-bottom: 20px;">Payment Successful!</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 30px; color: var(--text-muted);">
+        Thank you for your purchase. Your order has been recorded.
+    </p>
+    <a href="{{ url_for('index') }}" class="nav-cta">Continue Shopping</a>
+</div>
+{% endblock %}
